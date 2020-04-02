@@ -49,8 +49,6 @@ public class TrackManager : MonoBehaviour {
             goFlock.target = go;
             goFlock.mask = maskNames[i];
             goFlock.boom = boomPrefab;
-            goFlock.turnspeed = 2.0f;
-            goFlock.speed = 1.25f;
 
             if (i == 0)
             {

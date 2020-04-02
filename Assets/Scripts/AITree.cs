@@ -17,7 +17,7 @@ public class AITree : BehaviorTree
         Selector TreeRoot = new Selector();
         Sequence Patrol = new Sequence();
         MoveTo MoveToWP = new MoveTo();
-        Wait Pause = new Wait();
+        //Wait Pause = new Wait();
         SelectNextGameObject PickNextWP = new SelectNextGameObject();
         // create blackboard keys and initialize them with values
         //TurnSpeed = 2.0f;
@@ -27,27 +27,27 @@ public class AITree : BehaviorTree
         SetValue("Waypoints", waypoints);
         SetValue("CurrentWaypoint", waypoints[0]);
         SetValue("WaypointIndex", 0);
-        SetValue("TimeToPause", 3.0f);
+        SetValue("TimeToPause", 0.5f);
         SetValue("Speed", Speed);
         SetValue("TurnSpeed", TurnSpeed);
         SetValue("Accuracy", Accuracy);
         SetValue("Direction", Turning.STRAIGHT);
         // set node parameters - connect them to the blackboard
         MoveToWP.TargetName = "CurrentWaypoint";
-        Pause.TimeToWaitKey = "TimeToPause";
+        //Pause.TimeToWaitKey = "TimeToPause";
         PickNextWP.ArrayKey = "Waypoints";
         PickNextWP.GameObjectKey = "CurrentWaypoint";
         PickNextWP.IndexKey = "WaypointIndex";
         PickNextWP.DirectionKey = "Direction";
         // connect nodes
         Patrol.children.Add(MoveToWP);
-        Patrol.children.Add(Pause);
+        //Patrol.children.Add(Pause);
         Patrol.children.Add(PickNextWP);
         TreeRoot.children.Add(Patrol);
         Patrol.tree = this;
         TreeRoot.tree = this;
         MoveToWP.tree = this;
-        Pause.tree = this;
+        //Pause.tree = this;
         PickNextWP.tree = this;
         root = TreeRoot;
 
