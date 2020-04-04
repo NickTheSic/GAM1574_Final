@@ -23,9 +23,9 @@ public class BoidTree : BehaviorTree
         root = TreeRoot;
     }
 
-    //// Update is called once per frame
-    //void Update()
-    //{
-        
-    //}
+   // //// Update is called once per frame
+   // public override void Update()
+   // {
+   //     RunStack();
+   // }
 }

@@ -6,10 +6,14 @@ public class RaycastTask : Task
 {
     public override NodeResult Execute()
     {
-        if (Random.Range(0,100) < 10)
-            //TODO Change this
+        RaycastHit hit;
+
+        bool canShoot = Physics.Raycast(tree.gameObject.transform.position,
+            tree.gameObject.transform.forward,
+            5);
+
+        if (canShoot)
         {
-            //this.tree.gameObject.GetComponent<Renderer>();
             return NodeResult.SUCCESS;
         }
 

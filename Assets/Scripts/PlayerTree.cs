@@ -32,6 +32,8 @@ public class PlayerTree : BehaviorTree
         SetValue("Accuracy", Accuracy);
         SetValue("Direction", Turning.STRAIGHT);
         SetValue("TurnRequested", Turning.STRAIGHT);
+        SetValue("Index", 0);
+        SetValue("TrackIndex", 0);
         // set node parameters - connect them to the blackboard
         MoveToWP.TargetName = "CurrentWaypoint";
         PickNextWP.ArrayKey = "Waypoints";
@@ -51,15 +53,21 @@ public class PlayerTree : BehaviorTree
         root = TreeRoot;
     }
 
-    public void Update()
+    public override void Update()
     {
-        if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow))
+        RunStack();
+
+        if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
         {
             SetValue("TurnRequested", Turning.LEFT);
         }
-        if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow))
+        else if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
         {
             SetValue("TurnRequested", Turning.RIGHT);
+        }
+        else if (Input.GetKey(KeyCode.Space))
+        {
+            SetValue("TurnRequested", Turning.STRAIGHT);
         }
     }
 
