@@ -51,4 +51,16 @@ public class PlayerTree : BehaviorTree
         root = TreeRoot;
     }
 
+    public void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow))
+        {
+            SetValue("TurnRequested", Turning.LEFT);
+        }
+        if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow))
+        {
+            SetValue("TurnRequested", Turning.RIGHT);
+        }
+    }
+
 }

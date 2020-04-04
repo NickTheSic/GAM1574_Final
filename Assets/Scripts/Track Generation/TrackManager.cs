@@ -57,7 +57,7 @@ public class TrackManager : MonoBehaviour {
                 pt.waypoints = splines[i].sp;
                 pt.Speed = goFlock.speed;
                 pt.TurnSpeed = goFlock.turnspeed;
-                continue;
+                //continue;
             }
             else
             {
@@ -68,8 +68,6 @@ public class TrackManager : MonoBehaviour {
                 at.Speed = goFlock.speed;
                 at.TurnSpeed = goFlock.turnspeed;
             }
-
-
         }
 	}
 	

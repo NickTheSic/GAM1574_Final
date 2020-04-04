@@ -6,9 +6,10 @@ public class RaycastTask : Task
 {
     public override NodeResult Execute()
     {
-        if (Random.Range(0,100) < 50)
+        if (Random.Range(0,100) < 10)
             //TODO Change this
         {
+            //this.tree.gameObject.GetComponent<Renderer>();
             return NodeResult.SUCCESS;
         }
 

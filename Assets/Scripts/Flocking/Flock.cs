@@ -22,6 +22,7 @@ public class Flock : MonoBehaviour {
     public List<GameObject> deadBoids;
     public GameObject boom;
     public bool player;
+
     // Use this for initialization
     void Start () {
         target = gameObject;
@@ -34,6 +35,7 @@ public class Flock : MonoBehaviour {
             Quaternion rot = Quaternion.Euler(0, Random.Range(0,360), 0);
             boids.Add(Instantiate(boidPrefab, pos,rot));
             boids[i].GetComponent<Boid>().flock = this;
+            boids[i].AddComponent<BoidTree>();
             // TODO - Configure the combat AI on the boid we just built.
             // get the tree, and set any blackbaord variables it may need, such as the mask, the object hit (which will be null to start), the shooting range
         
