@@ -6,11 +6,12 @@ public class ShootTask : Task
 {
     public override NodeResult Execute()
     {
+        RaycastHit hit = (RaycastHit)tree.GetValue("RayHit");
+
         LineRenderer l = this.tree.gameObject.GetComponent<LineRenderer>();
 
         l.positionCount = 2;
         l.SetPosition(0, tree.gameObject.transform.position);
-        RaycastHit hit = (RaycastHit)tree.GetValue("RayHit");
 
         l.SetPosition(1, hit.point);
 

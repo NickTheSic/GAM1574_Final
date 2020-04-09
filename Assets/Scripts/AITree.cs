@@ -19,6 +19,7 @@ public class AITree : BehaviorTree
         MoveTo MoveToWP = new MoveTo();
         //Wait Pause = new Wait();
         SelectNextGameObject PickNextWP = new SelectNextGameObject();
+        PlayerChangeLane PlayerControl = new PlayerChangeLane();
         // create blackboard keys and initialize them with values
         //TurnSpeed = 2.0f;
         //Speed = 5.0f;
@@ -31,7 +32,9 @@ public class AITree : BehaviorTree
         SetValue("Speed", Speed);
         SetValue("TurnSpeed", TurnSpeed);
         SetValue("Accuracy", Accuracy);
-        SetValue("Direction", Turning.STRAIGHT);
+        SetValue("Direction", 1);
+        SetValue("TurnRequested", Turning.STRAIGHT);
+        SetValue("Index", 0);
         // set node parameters - connect them to the blackboard
         MoveToWP.TargetName = "CurrentWaypoint";
         //Pause.TimeToWaitKey = "TimeToPause";
@@ -43,6 +46,7 @@ public class AITree : BehaviorTree
         Patrol.children.Add(MoveToWP);
         //Patrol.children.Add(Pause);
         Patrol.children.Add(PickNextWP);
+        Patrol.children.Add(PlayerControl);
         TreeRoot.children.Add(Patrol);
         Patrol.tree = this;
         TreeRoot.tree = this;
@@ -52,4 +56,17 @@ public class AITree : BehaviorTree
         root = TreeRoot;
 
     }
+
+    public override void Update()
+    {
+        base.Update();
+
+        int r = Random.Range(0, 3);
+
+        Turning t = (Turning)r;
+
+        SetValue("TurnRequested", t);
+
+    }
+
 }

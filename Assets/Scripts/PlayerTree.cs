@@ -25,21 +25,20 @@ public class PlayerTree : BehaviorTree
         Accuracy = 1.5f;
         SetValue("Waypoints", waypoints);
         SetValue("CurrentWaypoint", waypoints[0]);
-        SetValue("WaypointIndex", 0);
+        //SetValue("WaypointIndex", 0);
         SetValue("TimeToPause", 3.0f);
         SetValue("Speed", Speed);
         SetValue("TurnSpeed", TurnSpeed);
         SetValue("Accuracy", Accuracy);
-        SetValue("Direction", Turning.STRAIGHT);
+        SetValue("Direction", 1);
         SetValue("TurnRequested", Turning.STRAIGHT);
         SetValue("Index", 0);
-        SetValue("TrackIndex", 0);
-        SetValue("TrackManager", GameObject.FindObjectOfType<TrackManager>());
+
         // set node parameters - connect them to the blackboard
         MoveToWP.TargetName = "CurrentWaypoint";
         PickNextWP.ArrayKey = "Waypoints";
         PickNextWP.GameObjectKey = "CurrentWaypoint";
-        PickNextWP.IndexKey = "WaypointIndex";
+        PickNextWP.IndexKey = "Index";
         PickNextWP.DirectionKey = "Direction";
         // connect nodes
         Patrol.children.Add(MoveToWP);
@@ -56,7 +55,7 @@ public class PlayerTree : BehaviorTree
 
     public override void Update()
     {
-        RunStack();
+        base.Update();// RunStack();
 
         if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
         {

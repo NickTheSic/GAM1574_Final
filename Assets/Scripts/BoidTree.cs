@@ -11,11 +11,13 @@ public class BoidTree : BehaviorTree
         Sequence Routine = new Sequence();
         RaycastTask Raycast = new RaycastTask();
         ShootTask Shoot = new ShootTask();
+        DamageBoid Damage = new DamageBoid();
 
         SetValue("RayHit", new RaycastHit());
 
         Routine.children.Add(Raycast);
         Routine.children.Add(Shoot);
+        Routine.children.Add(Damage);
         TreeRoot.children.Add(Routine);
         Raycast.tree = this;
         TreeRoot.tree = this;

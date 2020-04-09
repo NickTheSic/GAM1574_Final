@@ -49,6 +49,8 @@ public class TrackManager : MonoBehaviour {
             goFlock.target = go;
             goFlock.mask = maskNames[i];
             goFlock.boom = boomPrefab;
+            goFlock.speed = 4.0f;
+            goFlock.turnspeed = 500.0f;
 
             if (i == 0)
             {
@@ -57,6 +59,9 @@ public class TrackManager : MonoBehaviour {
                 pt.waypoints = splines[i].sp;
                 pt.Speed = goFlock.speed;
                 pt.TurnSpeed = goFlock.turnspeed;
+                pt.SetValue("TrackIndex", i);
+                pt.SetValue("TrackManager", this);
+                //pt.SetValue("LayerMask", i);
                 continue;
             }
             else
@@ -67,12 +72,16 @@ public class TrackManager : MonoBehaviour {
                 at.waypoints = splines[i].sp;
                 at.Speed = goFlock.speed;
                 at.TurnSpeed = goFlock.turnspeed;
+                at.SetValue("TrackIndex", i);
+                at.SetValue("TrackManager", this);
+                //at.SetValue("LayerMask", i);
             }
         }
 	}
 	
 	// Update is called once per frame
-	void Update () {
+	void Update () 
+    {
 		
 	}
 }

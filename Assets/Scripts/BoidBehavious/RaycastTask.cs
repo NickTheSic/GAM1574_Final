@@ -8,8 +8,10 @@ public class RaycastTask : Task
     {
         RaycastHit hit;
 
+        int mask = (int)tree.GetValue("LayerMask");
+
         bool canShoot = Physics.Raycast(tree.gameObject.transform.position,
-            tree.gameObject.transform.forward, out hit, 2);
+            tree.gameObject.transform.forward, out hit, 20, mask);
 
         if (canShoot)
         {
@@ -17,7 +19,7 @@ public class RaycastTask : Task
             return NodeResult.SUCCESS;
         }
 
-        return NodeResult.FAILURE;
+        return NodeResult.RUNNING;
     }
 
     public override void Reset()
