@@ -11,12 +11,15 @@ public class Boid : MonoBehaviour {
     public int NeighborCount = 0;
     Vector3 noise = Vector3.zero;
     LayerMask ground;
+    LineRenderer lineRenderer;
 	// Use this for initialization
 	void Start () {
         speed = flock.speed;
         turnspeed = flock.turnspeed;
         ground = LayerMask.GetMask("Tracks");
-	}
+        lineRenderer = gameObject.AddComponent<LineRenderer>();
+
+    }
 	
 	// Update is called once per frame
 	void Update () {

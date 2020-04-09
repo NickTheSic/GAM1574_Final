@@ -12,6 +12,8 @@ public class BoidTree : BehaviorTree
         RaycastTask Raycast = new RaycastTask();
         ShootTask Shoot = new ShootTask();
 
+        SetValue("RayHit", new RaycastHit());
+
         Routine.children.Add(Raycast);
         Routine.children.Add(Shoot);
         TreeRoot.children.Add(Routine);

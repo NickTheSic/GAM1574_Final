@@ -9,11 +9,11 @@ public class RaycastTask : Task
         RaycastHit hit;
 
         bool canShoot = Physics.Raycast(tree.gameObject.transform.position,
-            tree.gameObject.transform.forward,
-            5);
+            tree.gameObject.transform.forward, out hit, 2);
 
         if (canShoot)
         {
+            tree.SetValue("RayHit", hit);
             return NodeResult.SUCCESS;
         }
 

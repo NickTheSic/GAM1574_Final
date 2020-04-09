@@ -6,15 +6,13 @@ public class ShootTask : Task
 {
     public override NodeResult Execute()
     {
-        Renderer r = this.tree.gameObject.GetComponent<Renderer>();
-        Color c = new Color();
+        LineRenderer l = this.tree.gameObject.GetComponent<LineRenderer>();
 
-        c.r = Random.Range(0, 255);
-        c.b = Random.Range(0, 255);
-        c.g = Random.Range(0, 1);
-        c.a = Random.Range(0.5f, 1);
+        l.positionCount = 2;
+        l.SetPosition(0, tree.gameObject.transform.position);
+        RaycastHit hit = (RaycastHit)tree.GetValue("RayHit");
 
-        r.material.color = c;
+        l.SetPosition(1, hit.point);
 
         return NodeResult.SUCCESS;
     }

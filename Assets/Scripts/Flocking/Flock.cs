@@ -38,7 +38,7 @@ public class Flock : MonoBehaviour {
             boids[i].AddComponent<BoidTree>();
             // TODO - Configure the combat AI on the boid we just built.
             // get the tree, and set any blackbaord variables it may need, such as the mask, the object hit (which will be null to start), the shooting range
-        
+            
         }
 	}
 	
