@@ -12,7 +12,7 @@ public class PlayerChangeLane : Task
             // are we at a crossover node on the track?
             // if so, then turn to the other track, in the correct direction requested.
             // who sets the Turning value? The player does via keydown in another module.
-            GameObject waypoint = (GameObject)tree.GetValue("Waypoint");
+            GameObject waypoint = (GameObject)tree.GetValue("CurrentWaypoint");
             int wpi = (int)tree.GetValue("Index");
             // is this a crossover point? (i.e is it on another track?
             TrackManager tm = (TrackManager)tree.GetValue("TrackManager");
@@ -49,7 +49,7 @@ public class PlayerChangeLane : Task
                                 // 8 ifs now...
                                 if (dir == Turning.LEFT)
                                 {
-                                    //Debug.Log("LEFT. ADIR: " + ADir + " angle:" + angleAB);
+                                    Debug.Log("LEFT. ADIR: " + ADir + " angle:" + angleAB);
                                     if (ADir == 1 && angleAB > 0)
                                     {
                                         NDir = -1;
@@ -66,11 +66,11 @@ public class PlayerChangeLane : Task
                                     {
                                         NDir = -1;
                                     }
-                                    //Debug.Log("LEFT:NDIR: " + NDir);
+                                    Debug.Log("LEFT:NDIR: " + NDir);
                                 }
                                 else // must be going right
                                 {
-                                    //Debug.Log("Right. ADIR: " + ADir + " angle:" + angleAB);
+                                    Debug.Log("Right. ADIR: " + ADir + " angle:" + angleAB);
                                     if (ADir == 1 && angleAB > 0)
                                     {
                                         NDir = 1;
@@ -93,14 +93,14 @@ public class PlayerChangeLane : Task
                                 // now that we have a new direction, a new start point (j * 20+1)%320, and a spline to follow (index s, actual tm.splines[s];
                                 // we can update the blackboard
                                 // and return sucess
-                                //Debug.Log("changing from " + trackIndex + " To " + s);
-                                //Debug.Log("direction from: " + ADir + " to "+ NDir);
+                                Debug.Log("changing from " + trackIndex + " To " + s);
+                                Debug.Log("direction from: " + ADir + " to "+ NDir);
                                 tree.SetValue("Direction", NDir);
                                 tree.SetValue("TrackIndex", s);
                                 tree.SetValue("Waypoints", tm.splines[s].sp);
-                                tree.SetValue("Waypoint", tm.splines[s].sp[(j * 20 + NDir+320)%320]);
+                                tree.SetValue("CurrentWaypoint", tm.splines[s].sp[(j * 20 + NDir+320)%320]);
                                 tree.SetValue("Index", (j * 20 + NDir+ 320) % 320);
-                                //Debug.Log("Back to straight now that we have turned");
+                                Debug.Log("Back to straight now that we have turned");
                                 tree.SetValue("TurnRequested", Turning.STRAIGHT);
                                 return NodeResult.SUCCESS;
                             }

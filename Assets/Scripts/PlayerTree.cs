@@ -34,6 +34,7 @@ public class PlayerTree : BehaviorTree
         SetValue("TurnRequested", Turning.STRAIGHT);
         SetValue("Index", 0);
         SetValue("TrackIndex", 0);
+        SetValue("TrackManager", GameObject.FindObjectOfType<TrackManager>());
         // set node parameters - connect them to the blackboard
         MoveToWP.TargetName = "CurrentWaypoint";
         PickNextWP.ArrayKey = "Waypoints";

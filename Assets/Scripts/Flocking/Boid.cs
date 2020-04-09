@@ -17,7 +17,7 @@ public class Boid : MonoBehaviour {
         speed = flock.speed;
         turnspeed = flock.turnspeed;
         ground = LayerMask.GetMask("Tracks");
-        lineRenderer = gameObject.AddComponent<LineRenderer>();
+        lineRenderer = gameObject.GetComponent<LineRenderer>();
 
     }
 	
