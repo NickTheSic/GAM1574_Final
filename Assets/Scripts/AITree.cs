@@ -27,7 +27,7 @@ public class AITree : BehaviorTree
         // NOTE - SHOULD BE USING CONSTANTS
         SetValue("Waypoints", waypoints);
         SetValue("CurrentWaypoint", waypoints[0]);
-        SetValue("WaypointIndex", 0);
+        //SetValue("WaypointIndex", 0);
         SetValue("TimeToPause", 0.5f);
         SetValue("Speed", Speed);
         SetValue("TurnSpeed", TurnSpeed);
@@ -40,7 +40,7 @@ public class AITree : BehaviorTree
         //Pause.TimeToWaitKey = "TimeToPause";
         PickNextWP.ArrayKey = "Waypoints";
         PickNextWP.GameObjectKey = "CurrentWaypoint";
-        PickNextWP.IndexKey = "WaypointIndex";
+        PickNextWP.IndexKey = "Index";
         PickNextWP.DirectionKey = "Direction";
         // connect nodes
         Patrol.children.Add(MoveToWP);

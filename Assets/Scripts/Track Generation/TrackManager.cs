@@ -50,14 +50,14 @@ public class TrackManager : MonoBehaviour {
             goFlock.mask = maskNames[i];
             goFlock.boom = boomPrefab;
             goFlock.speed = 4.0f;
-            goFlock.turnspeed = 500.0f;
+            goFlock.turnspeed = 120.0f;
 
             if (i == 0)
             {
                 goFlock.player = true;
                 PlayerTree pt = go.AddComponent<PlayerTree>();
                 pt.waypoints = splines[i].sp;
-                pt.Speed = goFlock.speed;
+                pt.Speed = goFlock.speed * 0.8f;
                 pt.TurnSpeed = goFlock.turnspeed;
                 pt.SetValue("TrackIndex", i);
                 pt.SetValue("TrackManager", this);
@@ -70,7 +70,7 @@ public class TrackManager : MonoBehaviour {
                 goFlock.player = false;
                 AITree at = go.AddComponent<AITree>();
                 at.waypoints = splines[i].sp;
-                at.Speed = goFlock.speed;
+                at.Speed = goFlock.speed * 0.8f;
                 at.TurnSpeed = goFlock.turnspeed;
                 at.SetValue("TrackIndex", i);
                 at.SetValue("TrackManager", this);
