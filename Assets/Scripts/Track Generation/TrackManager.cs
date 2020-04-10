@@ -52,29 +52,25 @@ public class TrackManager : MonoBehaviour {
             goFlock.speed = 4.0f;
             goFlock.turnspeed = 120.0f;
 
+            MovementTree mt = go.AddComponent<MovementTree>();
+            mt.waypoints = splines[i].sp;
+            mt.Speed = goFlock.speed * 0.8f;
+            mt.TurnSpeed = goFlock.turnspeed;
+            mt.SetValue("TrackIndex", i);
+            mt.SetValue("TrackManager", this);
+
             if (i == 0)
             {
                 goFlock.player = true;
-                PlayerTree pt = go.AddComponent<PlayerTree>();
-                pt.waypoints = splines[i].sp;
-                pt.Speed = goFlock.speed * 0.8f;
-                pt.TurnSpeed = goFlock.turnspeed;
-                pt.SetValue("TrackIndex", i);
-                pt.SetValue("TrackManager", this);
-                //pt.SetValue("LayerMask", i);
+                PlayerTree pt = go.AddComponent<PlayerTree>(); 
+                pt.bt = mt;
                 continue;
             }
             else
             {
                 //Make AI
-                goFlock.player = false;
                 AITree at = go.AddComponent<AITree>();
-                at.waypoints = splines[i].sp;
-                at.Speed = goFlock.speed * 0.8f;
-                at.TurnSpeed = goFlock.turnspeed;
-                at.SetValue("TrackIndex", i);
-                at.SetValue("TrackManager", this);
-                //at.SetValue("LayerMask", i);
+                at.bt = mt;
             }
         }
 	}
